@@ -111,6 +111,6 @@ RESULT roof_drift_TH_max_pct 0.748
 RESULT story_drift_TH_max_pct 1.074
 RESULT residual_roof_drift_pct 0.082
 INFO peak story drifts (%): [1.074 1.04  0.85  0.456]
-INFO run time 7.9 s
+INFO run time 7.8 s
 Process 0 Terminating
 EXIT 0

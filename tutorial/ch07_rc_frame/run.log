@@ -23,6 +23,6 @@ RESULT th_roof_disp_max_m 0.075
 RESULT th_drift_max_pct 0.79
 RESULT th_drift_max_story 2
 RESULT th_base_shear_max_kN 781
-Done in 6.4 s
+Done in 6.5 s
 Process 0 Terminating
 EXIT 0
