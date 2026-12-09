@@ -11,7 +11,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
-      - run: pip install openseespy numpy matplotlib
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libblas3 liblapack3 libopenblas0 libgfortran5 libscalapack-openmpi-dev
+      - run: pip install openseespy numpy matplotlib && python -c 'import openseespy.opensees as o; print("ops ok")'
       - name: run chapters
         shell: bash {0}
         run: |
