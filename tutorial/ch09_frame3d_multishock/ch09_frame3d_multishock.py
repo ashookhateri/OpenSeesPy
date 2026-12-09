@@ -376,7 +376,7 @@ ax.set_ylabel('Y [m]')
 ax.set_zlabel('Z [m]')
 ax.set_title('3D frame: red dashed = column removed in case S1/S2/S3')
 fig.tight_layout()
-fig.savefig(os.path.join(FIGS, 'ch09_model.png'), dpi=110)
+fig.savefig(os.path.join(FIGS, 'ch09_model.png'), dpi=240)
 plt.close(fig)
 
 # Figure 2 - ground-motion sequence and roof displacement
@@ -394,7 +394,7 @@ a2_.set_xlabel('Time [s]')
 a2_.set_ylabel('Roof u_X [mm]')
 a2_.legend(fontsize=7, ncol=4)
 fig.tight_layout()
-fig.savefig(os.path.join(FIGS, 'ch09_sequence.png'), dpi=110)
+fig.savefig(os.path.join(FIGS, 'ch09_sequence.png'), dpi=240)
 plt.close(fig)
 
 # Figure 3 - peak and residual drift per case
@@ -415,7 +415,7 @@ b2.set_xticklabels(labels)
 b2.set_ylabel('Residual story drift [%]')
 b2.legend(fontsize=7)
 fig.tight_layout()
-fig.savefig(os.path.join(FIGS, 'ch09_drifts.png'), dpi=110)
+fig.savefig(os.path.join(FIGS, 'ch09_drifts.png'), dpi=240)
 plt.close(fig)
 
 # Figure 4 - peak drift profile over the height
@@ -430,7 +430,7 @@ ax.set_ylabel('Story')
 ax.grid(alpha=0.3)
 ax.legend()
 fig.tight_layout()
-fig.savefig(os.path.join(FIGS, 'ch09_profile.png'), dpi=110)
+fig.savefig(os.path.join(FIGS, 'ch09_profile.png'), dpi=240)
 plt.close(fig)
 
 

@@ -374,7 +374,7 @@ ax.set_xlabel('X [m]')
 ax.set_ylabel('Y [m]')
 ax.set_aspect('equal')
 fig.tight_layout()
-fig.savefig(os.path.join(FIGS, 'ch10_model.png'), dpi=110)
+fig.savefig(os.path.join(FIGS, 'ch10_model.png'), dpi=240)
 plt.close(fig)
 
 # Figure 2 - vertical displacement history
@@ -390,7 +390,7 @@ ax.set_ylabel(f'Sag at node {NODE_REM} [mm]')
 ax.legend(fontsize=8)
 ax.grid(alpha=0.3)
 fig.tight_layout()
-fig.savefig(os.path.join(FIGS, 'ch10_history.png'), dpi=110)
+fig.savefig(os.path.join(FIGS, 'ch10_history.png'), dpi=240)
 plt.close(fig)
 
 # Figure 3 - push-down curve
@@ -404,7 +404,7 @@ ax.set_ylabel('Load factor on affected bays')
 ax.legend(fontsize=8)
 ax.grid(alpha=0.3)
 fig.tight_layout()
-fig.savefig(os.path.join(FIGS, 'ch10_pushdown.png'), dpi=110)
+fig.savefig(os.path.join(FIGS, 'ch10_pushdown.png'), dpi=240)
 plt.close(fig)
 
 # Figure 4 - deformed shape at the dynamic peak
@@ -436,7 +436,7 @@ if disp_at_peak is not None:
     ax.set_xlabel('X [m]')
     ax.set_ylabel('Y [m]')
     fig.tight_layout()
-    fig.savefig(os.path.join(FIGS, 'ch10_deformed.png'), dpi=110)
+    fig.savefig(os.path.join(FIGS, 'ch10_deformed.png'), dpi=240)
     plt.close(fig)
 
 

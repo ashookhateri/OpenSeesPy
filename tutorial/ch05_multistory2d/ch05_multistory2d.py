@@ -310,7 +310,7 @@ for a in range(1, nAxis + 1):
 ax.set_title('Ch05 model: 5 stories x 3 bays (node, column 1xxx, beam 2xxx tags)', fontsize=9)
 ax.set_xlabel('x (m)'); ax.set_ylabel('y (m)'); ax.set_aspect('equal')
 ax.set_xlim(-1, nBay*L + 1.0)
-fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch05_model.png'), dpi=110); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch05_model.png'), dpi=240); plt.close(fig)
 
 fig, axs = plt.subplots(1, 3, figsize=(7, 4.2), sharey=True)
 for k, ax in zip((1, 2, 3), axs):
@@ -321,7 +321,7 @@ for k, ax in zip((1, 2, 3), axs):
     ax.set_title('Mode %d, T = %.3f s' % (k, T[k - 1]), fontsize=9)
     ax.set_aspect('equal'); ax.set_xlabel('x (m)')
 axs[0].set_ylabel('y (m)')
-fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch05_modes.png'), dpi=110); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch05_modes.png'), dpi=240); plt.close(fig)
 
 fig, (a1x, a2x) = plt.subplots(2, 1, figsize=(7, 4.2), sharex=True)
 a1x.plot(np.arange(nPts)*dt_rec, acc, 'k', lw=0.7)
@@ -332,7 +332,7 @@ a2x.axhline(-1000*roof_est, color='tab:red', ls='--', lw=0.8)
 a2x.set_xlabel('time (s)'); a2x.set_ylabel('roof u (mm)'); a2x.legend(fontsize=7)
 for a_ in (a1x, a2x):
     a_.grid(alpha=0.3)
-fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch05_roof_th.png'), dpi=110); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch05_roof_th.png'), dpi=240); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(7, 4.2))
 st = np.arange(1, nStory + 1)
@@ -341,7 +341,7 @@ ax.plot(100*peak_drift, st, 's-', label='El Centro, peak (elastic)')
 ax.set_xlabel('interstory drift ratio (%)'); ax.set_ylabel('story')
 ax.set_yticks(st); ax.grid(alpha=0.3); ax.legend(fontsize=8)
 ax.set_title('Story drift profile', fontsize=9)
-fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch05_drifts.png'), dpi=110); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch05_drifts.png'), dpi=240); plt.close(fig)
 
 print('INFO run time %.1f s' % (time.time() - T_START))
 ops.wipe()

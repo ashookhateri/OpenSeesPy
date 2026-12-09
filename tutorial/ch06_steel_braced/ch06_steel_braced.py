@@ -401,7 +401,7 @@ for kind, lab in (('col', 'columns 1xxx'), ('beam', 'beams 2xxx'), ('brace', 'br
 ax.legend(fontsize=6.5, loc='upper left', bbox_to_anchor=(1.0, 1.0))
 ax.set_aspect('equal'); ax.set_xlabel('x (m)'); ax.set_ylabel('y (m)')
 ax.set_title('Ch06 model: 4-story CBF + leaning column (brace mid nodes 9xxx)', fontsize=9)
-fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch06_model.png'), dpi=110); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch06_model.png'), dpi=240); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(7, 4.2))
 ax.plot(100*th['roof']/(nStory*H), th['V'], color='0.7', lw=0.6, label='time history (Northridge)')
@@ -412,7 +412,7 @@ ax.set_xlabel('roof drift (%)'); ax.set_ylabel('base shear (kN)')
 ax.grid(alpha=0.3); ax.legend(fontsize=7)
 ax2 = ax.twinx(); ax2.set_ylim(np.array(ax.get_ylim())/W_total); ax2.set_ylabel('V / W')
 ax.set_title('Base shear vs roof drift', fontsize=9)
-fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch06_pushover.png'), dpi=110); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch06_pushover.png'), dpi=240); plt.close(fig)
 
 fig, (a1x, a2x) = plt.subplots(2, 1, figsize=(7, 4.2), sharex=True)
 a1x.plot(np.arange(len(acc))*dt_rec, acc, 'k', lw=0.6)
@@ -421,7 +421,7 @@ a2x.plot(th['t'], 100*th['roof']/(nStory*H), 'tab:blue', lw=0.9)
 a2x.set_xlabel('time (s)'); a2x.set_ylabel('roof drift (%)')
 for a_ in (a1x, a2x):
     a_.grid(alpha=0.3)
-fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch06_roof_th.png'), dpi=110); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch06_roof_th.png'), dpi=240); plt.close(fig)
 
 fig, ax = plt.subplots(figsize=(7, 4.2))
 ax.plot(1000*th['d'], th['N'], 'tab:red', lw=0.8)
@@ -431,7 +431,7 @@ ax.axhline(push['Nc'][iB], color='tab:orange', ls='-.', lw=0.8, label='peak comp
 ax.set_xlabel('brace axial deformation (mm)'); ax.set_ylabel('brace axial force (kN, tension +)')
 ax.set_title('Story-1 brace %d hysteresis during the time history' % t_br, fontsize=9)
 ax.grid(alpha=0.3); ax.legend(fontsize=7)
-fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch06_brace_hysteresis.png'), dpi=110); plt.close(fig)
+fig.tight_layout(); fig.savefig(os.path.join(FIGS, 'ch06_brace_hysteresis.png'), dpi=240); plt.close(fig)
 
 print('INFO run time %.1f s' % (time.time() - T_START))
 ops.wipe()

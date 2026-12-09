@@ -235,7 +235,7 @@ ax.set_xlim(-2.0, L + 2.0); ax.set_ylim(-1.0, H + 1.2)
 ax.set_aspect('equal'); ax.axis('off')
 ax.set_title('Portal frame: tags, geometry and loads', fontsize=9)
 fig.tight_layout()
-fig.savefig(os.path.join(FIGS, 'ch04_model.png'), dpi=110)
+fig.savefig(os.path.join(FIGS, 'ch04_model.png'), dpi=240)
 plt.close(fig)
 
 
@@ -276,7 +276,7 @@ for ax, (name, Q, wy) in zip(axs, cases):
     ax.set_title('M (kNm), %s' % name, fontsize=9)
     ax.set_aspect('equal'); ax.axis('off')
 fig.tight_layout()
-fig.savefig(os.path.join(FIGS, 'ch04_moments.png'), dpi=110)
+fig.savefig(os.path.join(FIGS, 'ch04_moments.png'), dpi=240)
 plt.close(fig)
 
 # (c) deformed shape under F and mode 1 shape
@@ -294,7 +294,7 @@ for ax, (name, D) in zip(axs, [('deformed under F (x%d)', d_lat), ('mode 1, T = 
     ax.set_title(ttl, fontsize=9)
     ax.set_aspect('equal'); ax.axis('off')
 fig.tight_layout()
-fig.savefig(os.path.join(FIGS, 'ch04_deformed_mode.png'), dpi=110)
+fig.savefig(os.path.join(FIGS, 'ch04_deformed_mode.png'), dpi=240)
 plt.close(fig)
 
 ops.wipe()

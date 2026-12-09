@@ -428,7 +428,7 @@ if not (bare['ok'] and damp['ok']):
 # %% 8. Figures ---------------------------------------------------------------
 def save(fig, name):
     fig.tight_layout()
-    fig.savefig(os.path.join(FIG, name), dpi=110)
+    fig.savefig(os.path.join(FIG, name), dpi=240)
     plt.close(fig)
 
 # (a) model sketch with tags

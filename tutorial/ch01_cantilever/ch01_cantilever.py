@@ -31,7 +31,7 @@ os.makedirs(FIGDIR, exist_ok=True)
 
 def savefig(fig, name):
     fig.tight_layout()
-    fig.savefig(os.path.join(FIGDIR, 'ch01_' + name + '.png'), dpi=110)
+    fig.savefig(os.path.join(FIGDIR, 'ch01_' + name + '.png'), dpi=240)
     plt.close(fig)
 
 # %% 0. Parameters (kN, m, s)

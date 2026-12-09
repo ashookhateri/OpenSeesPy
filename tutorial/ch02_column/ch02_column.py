@@ -32,7 +32,7 @@ os.makedirs(FIGDIR, exist_ok=True)
 
 def savefig(fig, name):
     fig.tight_layout()
-    fig.savefig(os.path.join(FIGDIR, 'ch02_' + name + '.png'), dpi=110)
+    fig.savefig(os.path.join(FIGDIR, 'ch02_' + name + '.png'), dpi=240)
     plt.close(fig)
 
 g = 9.81                                  # m/s^2 (not needed for static work, kept for consistency)
