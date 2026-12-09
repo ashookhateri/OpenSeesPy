@@ -3,6 +3,8 @@ on:
   push:
     branches: [book-tutorials]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -29,3 +31,8 @@ jobs:
           path: |
             tutorial/ch*/figs/
             tutorial/ch*/run.log
+      - name: commit results
+        run: |
+          git config user.name github-actions; git config user.email actions@github.com
+          git add -f tutorial/ch*/figs tutorial/ch*/run.log
+          git commit -m "tutorial results [skip ci]" && git push || true
