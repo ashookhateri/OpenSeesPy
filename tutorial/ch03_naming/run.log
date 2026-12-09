@@ -1,0 +1,23 @@
+2D model: 20 nodes, 36 elements
+   column   16   tags 1101 ... 1404
+   beam     12   tags 2101 ... 2403
+   brace     4   tags 3101 ... 3401
+   damper    4   tags 4103 ... 4403
+RESULT sumRy_2d 1500.00
+RESULT W_total_2d 1500.00
+RESULT n_nodes_2d 20
+RESULT n_elements_2d 36
+axial force in column 1102 = 493.6 kN (compression)
+2D periods (s): 0.419, 0.139, 0.083
+RESULT T1_2d 0.419
+3D model: 18 nodes, 26 elements
+RESULT n_nodes_3d 18
+RESULT n_elements_3d 26
+3D mode 1: T = 0.240 s, roof corner |ux| = 0.000, |uy| = 0.119
+3D mode 2: T = 0.230 s, roof corner |ux| = 0.157, |uy| = 0.000
+3D mode 3: T = 0.198 s, roof corner |ux| = 0.084, |uy| = 0.186
+RESULT T1_3d 0.240
+RESULT T2_3d 0.230
+done, figures in /home/runner/work/OpenSeesPy/OpenSeesPy/tutorial/ch03_naming/figs
+Process 0 Terminating
+EXIT 0

@@ -1,0 +1,18 @@
+T1 (lateral) = 0.749 s, vertical mode 6: T_v = 0.078 s (eff. vertical mass 45%), t_r = 0.0078 s
+Dynamic run: 939 steps, dt=0.0008 s, complete
+Push-down reached lambda = 2.00 (ok)
+Hand check: tributary column load 3*w*L = 783 kN; elastic ramp DLF = 1 + sin(pi*0.1)/(pi*0.1) = 1.984
+RESULT P_removed_kN 779
+RESULT T_vert_s 0.078
+RESULT t_removal_s 0.0078
+RESULT delta_dyn_mm 41.4
+RESULT delta_static1_mm 26.2
+RESULT delta_staticDAF2_mm 58.7
+RESULT DAF_dynamic 1.58
+RESULT lambda_equiv 1.55
+RESULT theta_dyn_rad 0.0069
+RESULT theta_limit_rad 0.0271
+RESULT AP_check PASS
+Total run time 1.0 s
+Process 0 Terminating
+EXIT 0

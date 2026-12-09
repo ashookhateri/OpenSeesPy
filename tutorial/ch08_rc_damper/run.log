@@ -1,0 +1,36 @@
+ArpackSolver::Error with _saupd info = -9999
+Could not build an Arnoldi factorization.
+IPARAM(5) - the size of the current Arnoldi factorization is 4.
+The user is advised to check that enough workspace and array storage have been allocated.
+WARNING StaticAnalysis::eigen() - EigenSOE failed in solve()
+WANRING failed to do eigen analysis
+WARNING - the 'fullGenLapack' eigen solver is VERY SLOW. Consider using the default eigen solver.ArpackSolver::Error with _saupd info = -9999
+Could not build an Arnoldi factorization.
+IPARAM(5) - the size of the current Arnoldi factorization is 4.
+The user is advised to check that enough workspace and array storage have been allocated.
+WARNING StaticAnalysis::eigen() - EigenSOE failed in solve()
+WANRING failed to do eigen analysis
+ViscousDamper Model by Sarven Akcelyan and Dimitrios G. Lignos, PhD, McGill University
+ArpackSolver::Error with _saupd info = -9999
+Could not build an Arnoldi factorization.
+IPARAM(5) - the size of the current Arnoldi factorization is 4.
+The user is advised to check that enough workspace and array storage have been allocated.
+WARNING StaticAnalysis::eigen() - EigenSOE failed in solve()
+WANRING failed to do eigen analysis
+Bare-frame periods (s): ['0.535', '0.160', '0.085']
+run with_dampers=False finished in 4.7 s
+run with_dampers=True finished in 6.0 s
+RESULT T1_bare_s 0.535
+RESULT T1_dampers_locked_s 0.535
+RESULT roof_max_bare_m 0.075
+RESULT roof_max_damped_m 0.034
+RESULT roof_reduction_pct 54.7
+RESULT drift_max_bare_pct 0.79
+RESULT drift_max_damped_pct 0.36
+RESULT Vb_max_bare_kN 781
+RESULT Vb_max_damped_kN 760
+RESULT damper_force_max_kN 360
+RESULT xi_added_est_pct 25.5
+Done in 11.2 s
+Process 0 Terminating
+EXIT 0

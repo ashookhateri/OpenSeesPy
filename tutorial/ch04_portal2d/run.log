@@ -1,0 +1,17 @@
+gravity: beam end moment OpenSees 62.89, hand 63.06 kNm
+gravity: base thrust 26.87 kN (hand 27.03)
+RESULT M_end_grav_ops 62.89
+RESULT M_end_grav_hand 63.06
+lateral: base shear 50.00 kN (applied 50.00)
+RESULT ux_roof_ops_mm 2.479
+RESULT ux_roof_hand_mm 2.495
+RESULT K_ops 20173
+RESULT K_hand 20041
+RESULT M_base_lat_ops 51.27
+RESULT M_base_lat_hand 50.89
+periods (s): 0.1903
+RESULT T1_ops 0.1903
+RESULT T1_hand 0.1901
+done, figures in /home/runner/work/OpenSeesPy/OpenSeesPy/tutorial/ch04_portal2d/figs
+Process 0 Terminating
+EXIT 0

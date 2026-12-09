@@ -1,0 +1,21 @@
+INFO nodes 24 elements 35 W_total 2250.0
+RESULT Ry_gravity_kN 2250.0
+INFO periods (s): [0.621  0.1937 0.1049 0.0691 0.0534]
+INFO effective mass ratios: [0.822 0.107 0.043 0.021 0.006] sum 1.0
+RESULT T1_s 0.621
+RESULT T2_s 0.194
+RESULT T3_s 0.105
+RESULT Meff1_pct 82.2
+INFO ELF k = 1.06 forces [16.7 34.9 53.6 72.7 92.1] base shear check 270.0
+RESULT V_ELF_kN 270.0
+RESULT roof_ELF_mm 18.15
+RESULT drift_ELF_max_pct 0.153
+INFO time history completed
+INFO Sd(T1) = 68.35 mm, Gamma1*phi_roof1 = 1.279
+RESULT roof_TH_max_mm 87.94
+RESULT roof_SDOF_estimate_mm 87.41
+RESULT Vbase_TH_max_kN 1318.9
+RESULT drift_TH_max_pct 0.744
+INFO run time 0.6 s
+Process 0 Terminating
+EXIT 0

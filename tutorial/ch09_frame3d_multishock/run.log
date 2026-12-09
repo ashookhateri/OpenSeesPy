@@ -1,0 +1,19 @@
+Sequence: 1750 steps, 35.0 s, PGA main = 0.48 g, PGA after = 0.23 g
+[Intact] T1=0.859s  sum Rz=2100 kN  peak drift=1.87%  residual=0.015%  (complete, 11.5 s)
+[S1] T1=0.927s  sum Rz=2100 kN  peak drift=2.14%  residual=0.277%  (complete, 11.6 s)
+[S2] T1=0.894s  sum Rz=2100 kN  peak drift=2.16%  residual=0.202%  (complete, 11.6 s)
+[S3] T1=0.868s  sum Rz=2100 kN  peak drift=1.90%  residual=0.078%  (complete, 11.6 s)
+RESULT T1_Intact_s 0.859
+RESULT T1_S1_s 0.927
+RESULT dz_grav_S1_mm 29.8
+RESULT peak_drift_Intact_pct 1.87
+RESULT peak_drift_S1_pct 2.14
+RESULT peak_drift_S2_pct 2.16
+RESULT peak_drift_S3_pct 1.90
+RESULT residual_drift_Intact_pct 0.015
+RESULT residual_drift_S1_pct 0.277
+RESULT residual_drift_S2_pct 0.202
+RESULT residual_drift_S3_pct 0.078
+Total run time 46.6 s
+Process 0 Terminating
+EXIT 0

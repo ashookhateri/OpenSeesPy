@@ -1,0 +1,28 @@
+ArpackSolver::Error with _saupd info = -9999
+Could not build an Arnoldi factorization.
+IPARAM(5) - the size of the current Arnoldi factorization is 4.
+The user is advised to check that enough workspace and array storage have been allocated.
+WARNING StaticAnalysis::eigen() - EigenSOE failed in solve()
+WANRING failed to do eigen analysis
+WARNING - the 'fullGenLapack' eigen solver is VERY SLOW. Consider using the default eigen solver.ArpackSolver::Error with _saupd info = -9999
+Could not build an Arnoldi factorization.
+IPARAM(5) - the size of the current Arnoldi factorization is 4.
+The user is advised to check that enough workspace and array storage have been allocated.
+WARNING StaticAnalysis::eigen() - EigenSOE failed in solve()
+WANRING failed to do eigen analysis
+Periods (s): ['0.535', '0.160', '0.085']
+RESULT W_total_kN 2250
+RESULT gravity_reaction_sum_kN 2250
+RESULT T1_s 0.535
+RESULT T2_s 0.16
+RESULT push_Vmax_kN 845
+RESULT push_Vmax_over_W 0.376
+RESULT push_V_mechanism_hand_kN 611
+RESULT push_roof_drift_at_Vmax_pct 1.02
+RESULT th_roof_disp_max_m 0.075
+RESULT th_drift_max_pct 0.79
+RESULT th_drift_max_story 2
+RESULT th_base_shear_max_kN 781
+Done in 6.4 s
+Process 0 Terminating
+EXIT 0

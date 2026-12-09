@@ -1,0 +1,14 @@
+RESULT Pcr_euler_kN 617.8
+RESULT Pcr_ops_kN 619.8
+RESULT AF_half_ops 1.98
+RESULT AF_half_exact 1.986
+RESULT AF_half_approx 2.0
+RESULT P_axial_rc_kN 1125.0
+RESULT My_kNm 449.1
+RESULT kappa_y_1perm 0.00816
+RESULT Mmax_kNm 473.8
+RESULT Vmax_kN 149.1
+RESULT drift_at_Vmax_pct 0.77
+RESULT Vmax_hand_kN 149.3
+Process 0 Terminating
+EXIT 0
