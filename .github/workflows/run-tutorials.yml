@@ -13,6 +13,7 @@ jobs:
         with: {python-version: '3.11'}
       - run: pip install openseespy numpy matplotlib
       - name: run chapters
+        shell: bash {0}
         run: |
           cd tutorial
           for d in ch*/; do
