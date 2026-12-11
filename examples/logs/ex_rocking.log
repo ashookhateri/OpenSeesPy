@@ -1,8 +1,8 @@
 RESULT rocking strength W*B/2/H (kN) = 100.0
-RESULT peak lateral force (kN) = 167049.5
-RESULT top displacement at peak (mm) = 600.00
-RESULT lateral force at end of push (kN) = 167049.5
-RESULT heel uplift at end (mm) = 199.8
+RESULT peak lateral force (kN) = 99.9
+RESULT top displacement at peak (mm) = 1.00
+RESULT lateral force at end of push (kN) = 69.0
+RESULT heel uplift at end (mm) = 198.2
 RESULT critical rotation for overturning atan(B/H) (rad) = 0.322
 Process 0 Terminating
 EXIT 0

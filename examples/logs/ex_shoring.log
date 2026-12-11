@@ -1,7 +1,7 @@
 RESULT analysis ok = True
 RESULT Ka = 0.333, Kp = 3.000
-RESULT top displacement (mm) = 671.6
-RESULT displacement at dredge line (mm) = 198.6
+RESULT top displacement (mm) = 147.6
+RESULT displacement at dredge line (mm) = 45.2
 RESULT max bending moment per pile (kN.m) = 540.7
 RESULT depth of max moment (m) = 7.50
 RESULT required section modulus for fy=235 MPa, ratio 0.66 (cm3) = 3486

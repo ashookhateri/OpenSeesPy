@@ -1,8 +1,8 @@
 RESULT natural period T (s) = 0.0993
 RESULT td / T = 0.101
 RESULT yield displacement (mm) = 15.00
-RESULT max displacement (mm) = 15.01
-RESULT ductility demand = 1.00
-RESULT residual displacement (mm) = -0.98
+RESULT max displacement (mm) = 52.65
+RESULT ductility demand = 3.51
+RESULT residual displacement (mm) = 26.50
 Process 0 Terminating
 EXIT 0
