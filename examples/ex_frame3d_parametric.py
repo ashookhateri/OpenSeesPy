@@ -69,16 +69,14 @@ def materials(ndm):
     ops.patch('rect', 1, 2, 8, -a[0], -a[0], -a[1], a[0])
     ops.patch('rect', 1, 8, 2, -a[1], -a[0], a[1], -a[1])     # webs
     ops.patch('rect', 1, 8, 2, -a[1], a[1], a[1], a[0])
+    # I beam: depth along the section y axis (local y is vertical for beams in 2D and in 3D)
     if ndm == 2:
         ops.section('Fiber', 2)
-        ops.patch('rect', 1, 2, 1, d / 2 - tf, -bf / 2, d / 2, bf / 2)
-        ops.patch('rect', 1, 2, 1, -d / 2, -bf / 2, -d / 2 + tf, bf / 2)
-        ops.patch('rect', 1, 10, 1, -d / 2 + tf, -tw / 2, d / 2 - tf, tw / 2)
-    else:   # beam depth along local z (vertical)
+    else:
         ops.section('Fiber', 2, '-GJ', G * Jb)
-        ops.patch('rect', 1, 1, 2, -bf / 2, d / 2 - tf, bf / 2, d / 2)
-        ops.patch('rect', 1, 1, 2, -bf / 2, -d / 2, bf / 2, -d / 2 + tf)
-        ops.patch('rect', 1, 1, 10, -tw / 2, -d / 2 + tf, tw / 2, d / 2 - tf)
+    ops.patch('rect', 1, 2, 1, d / 2 - tf, -bf / 2, d / 2, bf / 2)
+    ops.patch('rect', 1, 2, 1, -d / 2, -bf / 2, -d / 2 + tf, bf / 2)
+    ops.patch('rect', 1, 10, 1, -d / 2 + tf, -tw / 2, d / 2 - tf, tw / 2)
     ops.beamIntegration('Lobatto', 1, 1, 5)
     ops.beamIntegration('Lobatto', 2, 2, 5)
 
@@ -124,11 +122,33 @@ def pushover(ctrl, dof, loads, tag):
 
 def bilinear(d, V):
     """ASCE 41 style equal-energy bilinear curve: initial stiffness, same area, same end point."""
+    if len(d) < 3:
+        return float('nan'), float('nan')
     ke = V[1] / d[1]
     E = float(np.sum(0.5 * (V[1:] + V[:-1]) * np.diff(d)))
     du, Vu = d[-1], V[-1]
     Vy = (2 * E - Vu * du) / (du - Vu / ke)
     return Vy, Vy / ke
+
+
+def check_orientation():
+    """verification: a 3D cantilever beam along X under a vertical tip load must bend about its strong axis"""
+    ops.wipe()
+    ops.model('basic', '-ndm', 3, '-ndf', 6)
+    materials(3)
+    ops.geomTransf('Linear', 2, 0, -1, 0)
+    ops.node(1, 0.0, 0.0, 0.0)
+    ops.node(2, 3.0, 0.0, 0.0)
+    ops.fix(1, 1, 1, 1, 1, 1, 1)
+    ops.element('forceBeamColumn', 1, 1, 2, 2, 2)
+    ops.timeSeries('Linear', 1)
+    ops.pattern('Plain', 1, 1)
+    ops.load(2, 0.0, 0.0, -10.0, 0.0, 0.0, 0.0)
+    ops.constraints('Plain'); ops.numberer('Plain'); ops.system('BandGeneral')
+    ops.algorithm('Linear'); ops.integrator('LoadControl', 1.0); ops.analysis('Static'); ops.analyze(1)
+    d, bf, tf, tw = P['beam']
+    I = (bf * d ** 3 - (bf - tw) * (d - 2 * tf) ** 3) / 12
+    return abs(ops.nodeDisp(2, 3)) / (10.0 * 3.0 ** 3 / (3 * P['E'] * I))
 
 
 # ======================= STEP 1: 2D frame =======================
@@ -202,8 +222,8 @@ def building3d(dof):
     ops.model('basic', '-ndm', 3, '-ndf', 6)
     materials(3)
     ops.geomTransf('PDelta', 1, 0, 1, 0)       # columns: local x = Z
-    ops.geomTransf('Linear', 2, 0, 0, 1)       # beams in X
-    ops.geomTransf('Linear', 3, 0, 0, 1)       # beams in Y
+    ops.geomTransf('Linear', 2, 0, -1, 0)      # beams in X: local z = -Y, local y = +Z (vertical)
+    ops.geomTransf('Linear', 3, 1, 0, 0)       # beams in Y: local z = +X, local y = +Z (vertical)
     floors = {}
     for k in range(nst + 1):
         ids = []
@@ -281,6 +301,8 @@ def building3d(dof):
     return T, modes, cm, mass, nel, (d, V, rot, np.array(drifts))
 
 
+ratio = check_orientation()
+print(f'RESULT verification: 3D beam tip deflection / (PL^3/3EI_strong) = {ratio:.3f}  (1.00 means strong-axis bending is correct)')
 T2, d2, V2, M2 = frame2d()
 T3, modes, cm, mass3, nel, pushX = building3d(1)
 _, _, _, _, _, pushY = building3d(2)
