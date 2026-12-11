@@ -1,0 +1,8 @@
+RESULT structure period (s) = 0.314
+RESULT TMD mass (t) = 25.0, frequency ratio = 0.952, damping = 0.127
+RESULT steady amplitude without TMD (mm) = 12.29
+RESULT steady amplitude with TMD (mm) = 2.28
+RESULT reduction (%) = 81.4
+RESULT theory without TMD F0/(2 zeta K) (mm) = 12.50
+Process 0 Terminating
+EXIT 0

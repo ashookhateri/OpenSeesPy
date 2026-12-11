@@ -1,0 +1,8 @@
+RESULT brace yield force (kN) = 500
+RESULT storey shear at yield ~ Py cos(theta) (kN) = 432
+RESULT max storey shear (kN) = 529
+RESULT min storey shear (kN) = -538
+RESULT compression/tension ratio = 1.02
+RESULT dissipated energy (kN.m) = 184.2
+Process 0 Terminating
+EXIT 0

@@ -1,0 +1,6 @@
+WARNING - the 'fullGenLapack' eigen solver is VERY SLOW. Consider using the default eigen solver.RESULT regular: T1 = 0.869 s, T2 = 0.299 s, mass participation mode1 = 88.2%, mode2 = 8.6%
+RESULT regular: max floor-mass ratio to adjacent = 1.25 -> regular
+RESULT irregular: T1 = 0.946 s, T2 = 0.309 s, mass participation mode1 = 90.2%, mode2 = 5.7%
+RESULT irregular: max floor-mass ratio to adjacent = 1.80 -> IRREGULAR (>1.5)
+Process 0 Terminating
+EXIT 0

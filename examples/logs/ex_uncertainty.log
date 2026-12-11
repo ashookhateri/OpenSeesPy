@@ -1,0 +1,8 @@
+RESULT samples = 500
+RESULT mean drift (mm) = 32.23
+RESULT std drift (mm) = 8.53
+RESULT drift limit H/150 (mm) = 26.67
+RESULT probability of exceedance = 0.746
+RESULT deterministic drift PH^3/3EI (mm) = 32.00
+Process 0 Terminating
+EXIT 0

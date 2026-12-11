@@ -1,0 +1,13 @@
+ArpackSolver::Error with _saupd info = -9999
+Could not build an Arnoldi factorization.
+IPARAM(5) - the size of the current Arnoldi factorization is 9.
+The user is advised to check that enough workspace and array storage have been allocated.
+WARNING DirectIntegrationAnalysis::eigen() - EigenSOE failed in solve()
+WANRING failed to do eigen analysis
+Traceback (most recent call last):
+  File "/home/runner/work/OpenSeesPy/OpenSeesPy/examples/ex_setback_torsion.py", line 72, in <module>
+    lam = ops.eigen(6)
+          ^^^^^^^^^^^^
+opensees.OpenSeesError: See stderr output
+Process 0 Terminating
+EXIT 1

@@ -1,0 +1,5 @@
+WARNING - the 'fullGenLapack' eigen solver is VERY SLOW. Consider using the default eigen solver.Mode 1: T = 0.7337 s
+Mode 2: T = 0.3017 s
+Mode 3: T = 0.2046 s
+Process 0 Terminating
+EXIT 0
