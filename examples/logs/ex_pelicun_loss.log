@@ -6,16 +6,16 @@ RESULT DLML C.30.32.003b: Suspended Ceiling, SDC D,E (Ip=1.0), Area (A): 250 < A
 RESULT periods T1, T2, T3 (s) = 0.800, 0.303, 0.203
 RESULT storey yield shears (kN) = 10065, 8971, 6783, 3501  (Cy = 0.3)
 RESULT DBE (PGA 0.35 g): median max drift = 1.44%, median roof PFA = 0.58 g
-RESULT DBE (PGA 0.35 g): mean repair cost = $0.71M, median = $0.31M, 90th percentile = $0.60M
-RESULT DBE (PGA 0.35 g): mean loss ratio = 6.1% of replacement cost ($11.6M)
+RESULT DBE (PGA 0.35 g): mean repair cost = $0.72M, median = $0.31M, 90th percentile = $0.60M
+RESULT DBE (PGA 0.35 g): mean loss ratio = 6.2% of replacement cost ($11.6M)
 RESULT DBE (PGA 0.35 g): median repair time (parallel) = 167 worker-days
-RESULT DBE (PGA 0.35 g): P(irreparable) = 3.5%, P(collapse) = 0.0%
+RESULT DBE (PGA 0.35 g): P(irreparable) = 3.4%, P(collapse) = 0.0%
 RESULT DBE (PGA 0.35 g): largest contributors to mean cost = replacement 55%, B.20.22.031 15%, C.10.11.001a 11%, D.10.14.011 9%
 RESULT MCE (PGA 0.53 g): median max drift = 3.58%, median roof PFA = 0.65 g
-RESULT MCE (PGA 0.53 g): mean repair cost = $5.05M, median = $0.79M, 90th percentile = $14.04M
+RESULT MCE (PGA 0.53 g): mean repair cost = $5.04M, median = $0.80M, 90th percentile = $13.91M
 RESULT MCE (PGA 0.53 g): mean loss ratio = 43.4% of replacement cost ($11.6M)
-RESULT MCE (PGA 0.53 g): median repair time (parallel) = 437 worker-days
-RESULT MCE (PGA 0.53 g): P(irreparable) = 39.6%, P(collapse) = 0.0%
-RESULT MCE (PGA 0.53 g): largest contributors to mean cost = replacement 92%, B.20.22.031 2%, C.10.11.001a 1%, D.10.14.011 1%
+RESULT MCE (PGA 0.53 g): median repair time (parallel) = 435 worker-days
+RESULT MCE (PGA 0.53 g): P(irreparable) = 40.5%, P(collapse) = 0.0%
+RESULT MCE (PGA 0.53 g): largest contributors to mean cost = replacement 93%, B.20.22.031 2%, C.10.11.001a 1%, D.10.14.011 1%
 Process 0 Terminating
 EXIT 0
