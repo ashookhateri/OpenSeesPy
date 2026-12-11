@@ -228,7 +228,7 @@ def building3d(dof):
                 ops.element('forceBeamColumn', e, tag3(k, nx, j), tag3(k, 50, j), 2, 2); e += 1
         for i in list(range(nx_at(k) + 1)) + ([50] if has_ov(k) else []):
             for j in range(ny):
-                ops.element('forceBeamColumn', e, tag3(k, i, j), tag3(k, i, j + 1), 3, 3); e += 1
+                ops.element('forceBeamColumn', e, tag3(k, i, j), tag3(k, i, j + 1), 3, 2); e += 1
     nel = e - 1
     # masses and gravity: each cell gives a quarter to its 4 corners
     mass = {}

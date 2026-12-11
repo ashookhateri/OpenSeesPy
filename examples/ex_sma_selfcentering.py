@@ -57,15 +57,20 @@ def run(kind):
             d.append(ops.nodeDisp(3, 1))
             V.append(ops.getLoadFactor(1))
     # release: unload to zero force and read the residual displacement
-    lam = ops.getLoadFactor(1)
-    ops.integrator('LoadControl', -lam / 50)
-    ops.algorithm('Newton')
-    for _ in range(50):
+    # release: step back in displacement until the storey shear reaches zero -> residual drift
+    ops.integrator('DisplacementControl', 3, 1, -du / 2)
+    prev_d, prev_V = ops.nodeDisp(3, 1), ops.getLoadFactor(1)
+    resid = prev_d
+    for _ in range(4000):
         if ops.analyze(1) != 0:
             break
-        d.append(ops.nodeDisp(3, 1))
-        V.append(ops.getLoadFactor(1))
-    resid = ops.nodeDisp(3, 1)
+        dd, VV = ops.nodeDisp(3, 1), ops.getLoadFactor(1)
+        d.append(dd)
+        V.append(VV)
+        if VV <= 0.0:
+            resid = prev_d + (dd - prev_d) * prev_V / (prev_V - VV)
+            break
+        prev_d, prev_V = dd, VV
     return np.array(d), np.array(V), resid
 
 

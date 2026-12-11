@@ -15,32 +15,46 @@ m_rna = 110.0                    # rotor + nacelle (t)
 thrust = 400.0                   # rated thrust at hub (kN), about 2 MW class
 rpm = (8.0, 14.0)                # rotor speed range
 
-ops.wipe()
-ops.model('basic', '-ndm', 2, '-ndf', 3)
-dz = H / nseg
-for i in range(nseg + 1):
-    ops.node(i + 1, 0.0, i * dz)
-ops.fix(1, 1, 1, 1)
-ops.geomTransf('PDelta', 1)
-mass = np.zeros(nseg + 1)
-for i in range(nseg):
-    s = (i + 0.5) / nseg
-    D = D_bot + (D_top - D_bot) * s
-    tw = t_bot + (t_top - t_bot) * s
-    A = np.pi / 4 * (D ** 2 - (D - 2 * tw) ** 2)
-    I = np.pi / 64 * (D ** 4 - (D - 2 * tw) ** 4)
-    ops.element('elasticBeamColumn', i + 1, i + 1, i + 2, A, E, I, 1)
-    ms = 1.08 * rho * A * dz
-    mass[i] += ms / 2
-    mass[i + 1] += ms / 2
-mass[-1] += m_rna
-for i in range(1, nseg + 1):
-    ops.mass(i + 1, mass[i], mass[i], 0.0)
+def tower(D_bot):
+    """build the tower for a given base diameter, return frequencies and nodal masses"""
+    ops.wipe()
+    ops.model('basic', '-ndm', 2, '-ndf', 3)
+    dz = H / nseg
+    for i in range(nseg + 1):
+        ops.node(i + 1, 0.0, i * dz)
+    ops.fix(1, 1, 1, 1)
+    ops.geomTransf('PDelta', 1)
+    mass = np.zeros(nseg + 1)
+    for i in range(nseg):
+        s = (i + 0.5) / nseg
+        D = D_bot + (D_top - D_bot) * s
+        tw = t_bot + (t_top - t_bot) * s
+        A = np.pi / 4 * (D ** 2 - (D - 2 * tw) ** 2)
+        I = np.pi / 64 * (D ** 4 - (D - 2 * tw) ** 4)
+        ops.element('elasticBeamColumn', i + 1, i + 1, i + 2, A, E, I, 1)
+        ms = 1.08 * rho * A * dz
+        mass[i] += ms / 2
+        mass[i + 1] += ms / 2
+    mass[-1] += m_rna
+    for i in range(1, nseg + 1):
+        ops.mass(i + 1, mass[i], mass[i], 0.0)
+    lam = ops.eigen(2)
+    return [np.sqrt(l) / (2 * np.pi) for l in lam], mass
 
-lam = ops.eigen(2)
-f = [np.sqrt(l) / (2 * np.pi) for l in lam]
+
 P1 = (rpm[0] / 60, rpm[1] / 60)
 P3 = (3 * P1[0], 3 * P1[1])
+lo, hi = P1[1] * 1.1, P3[0] * 0.9
+# design iteration: reduce the base diameter until f1 sits in the soft-stiff window
+f0, _ = tower(D_bot)
+print(f'RESULT initial design D_bot = {D_bot:.2f} m: f1 = {f0[0]:.3f} Hz')
+for Db in np.arange(D_bot, 2.99, -0.1):
+    f, mass = tower(Db)
+    if lo < f[0] < hi:
+        break
+print(f'RESULT redesigned base diameter = {Db:.2f} m (f1 = {f[0]:.3f} Hz)')
+D_bot = Db
+f, mass = tower(D_bot)
 print(f'RESULT tower mass (t) = {mass[1:-1].sum() + mass[-1] - m_rna + mass[0]:.1f}')
 print(f'RESULT 1st / 2nd natural frequency (Hz) = {f[0]:.3f} / {f[1]:.3f}')
 print(f'RESULT 1P band (Hz) = {P1[0]:.3f} - {P1[1]:.3f}, 3P band (Hz) = {P3[0]:.3f} - {P3[1]:.3f}')
@@ -72,8 +86,6 @@ print(f'RESULT base overturning moment (MN.m) = {Mb / 1000:.1f}')
 I_b = np.pi / 64 * (D_bot ** 4 - (D_bot - 2 * t_bot) ** 4)
 print(f'RESULT base bending stress (MPa) = {Mb * D_bot / 2 / I_b / 1000:.0f}')
 
-# design iteration: wall-thickness factor needed to put f1 inside the soft-stiff window
-lo, hi = P1[1] * 1.1, P3[0] * 0.9
 print(f'RESULT soft-stiff window with 10% margins (Hz) = {lo:.3f} - {hi:.3f}')
 z = np.array([ops.nodeCoord(i + 1, 2) for i in range(nseg + 1)])
 u = np.array([ops.nodeDisp(i + 1, 1) for i in range(nseg + 1)])

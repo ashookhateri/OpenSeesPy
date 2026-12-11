@@ -186,15 +186,15 @@ for name, pga in levels.items():
         raise SystemExit('pelicun failed')
     s = pd.read_csv(f'{out}/DL_summary.csv', index_col=0)
     grp = pd.read_csv(f'{out}/DV_repair_grp_stats.csv', index_col=0)
-    cost = s['repair_cost-']
-    tpar = s['repair_time-parallel']
+    cost = pd.to_numeric(s['repair_cost-'], errors='coerce')
+    tpar = pd.to_numeric(s['repair_time-parallel'], errors='coerce')
     summary[name] = cost.values
     print(f'RESULT {name}: mean repair cost = ${cost.mean() / 1e6:.2f}M, median = ${cost.median() / 1e6:.2f}M, '
           f'90th percentile = ${cost.quantile(.9) / 1e6:.2f}M')
     print(f'RESULT {name}: mean loss ratio = {cost.mean() / repl * 100:.1f}% of replacement cost (${repl / 1e6:.1f}M)')
     print(f'RESULT {name}: median repair time (parallel) = {tpar.median():.0f} worker-days')
-    print(f'RESULT {name}: P(irreparable) = {s["irreparable"].mean() * 100:.1f}%, P(collapse) = {s["collapse"].mean() * 100:.1f}%')
-    cc = grp.loc['mean', [c for c in grp.columns if c.startswith('Cost-')]].sort_values(ascending=False)
+    print(f'RESULT {name}: P(irreparable) = {pd.to_numeric(s["irreparable"], errors="coerce").mean() * 100:.1f}%, P(collapse) = {pd.to_numeric(s["collapse"], errors="coerce").mean() * 100:.1f}%')
+    cc = pd.to_numeric(grp.loc['mean', [c for c in grp.columns if c.startswith('Cost-')]], errors='coerce').sort_values(ascending=False)
     top = ', '.join(f'{c.split("-")[1]} {v / cost.mean() * 100:.0f}%' for c, v in cc.head(4).items())
     print(f'RESULT {name}: largest contributors to mean cost = {top}')
 
@@ -209,7 +209,7 @@ ax[0].set_ylabel('cumulative probability')
 ax[0].set_title('Repair cost distribution (pelicun)')
 ax[0].legend(fontsize=8)
 grp = pd.read_csv('pelicun_run/out_DBE/DV_repair_grp_stats.csv', index_col=0)
-cc = grp.loc['mean', [c for c in grp.columns if c.startswith('Cost-')]].sort_values(ascending=False).head(8)
+cc = pd.to_numeric(grp.loc['mean', [c for c in grp.columns if c.startswith('Cost-')]], errors='coerce').sort_values(ascending=False).head(8)
 ax[1].barh([c.split('-')[1] for c in cc.index][::-1], cc.values[::-1] / 1e3, color='teal')
 ax[1].set_xlabel('mean repair cost at DBE (thousand USD)')
 ax[1].set_title('Contribution by component')
