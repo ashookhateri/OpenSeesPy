@@ -7,14 +7,14 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
-Hexc, Dembed = 5.0, 6.0          # excavation depth, embedment
+Hexc, Dembed = 5.0, 7.0          # excavation depth, embedment
 s = 1.5                          # pile spacing (m)
 gamma, phi = 18.0, 30.0          # soil unit weight (kN/m3), friction angle (deg)
 Ka = np.tan(np.radians(45 - phi / 2)) ** 2
 Kp = np.tan(np.radians(45 + phi / 2)) ** 2
 q = 10.0                         # surcharge (kPa)
-nh = 8000.0                      # coefficient of subgrade reaction growth (kN/m3 per m)
-E, I, A = 2.0e8, 1.2e-4, 0.01    # steel HEB-ish pile
+nh = 12000.0                     # coefficient of subgrade reaction growth (kN/m3 per m)
+E, I, A = 2.0e8, 5.77e-4, 0.0198  # HEB 400 soldier pile
 dz = 0.25
 Ltot = Hexc + Dembed
 n = int(round(Ltot / dz))

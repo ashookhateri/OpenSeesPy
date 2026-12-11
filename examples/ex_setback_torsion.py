@@ -69,7 +69,7 @@ for k in range(1, 4):
     ops.rigidDiaphragm(3, m_tag, *nodes)
 
 ops.constraints('Transformation')
-lam = ops.eigen(6)
+lam = ops.eigen('-fullGenLapack', 6)
 T = [2 * np.pi / np.sqrt(l) for l in lam]
 
 # torsion indicator for each mode at roof of floor 2 master node: rotation * radius / translation

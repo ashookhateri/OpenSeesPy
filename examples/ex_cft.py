@@ -58,8 +58,9 @@ for i in range(n):
 
 phi, M = np.array(phi), np.array(M) / 1e6
 print(f'RESULT axial load (kN) = {P / 1000:.0f}')
-print(f'RESULT peak moment (kN.m) = {M.max():.1f}')
-print(f'RESULT curvature at peak (1/m) = {phi[M.argmax()] * 1000:.4f}')
+i1 = int(np.argmin(np.abs(phi - 0.01e-3)))
+print(f'RESULT moment at curvature 0.01 1/m (kN.m) = {M[i1]:.1f}')
+print(f'RESULT moment at curvature {phi[-1] * 1000:.3f} 1/m (end of analysis) (kN.m) = {M[-1]:.1f}')
 print(f'RESULT steel tube plastic moment D^2 t fy (kN.m) = {D**2 * t * fy / 1e6:.1f}')
 
 plt.figure(figsize=(7, 4))

@@ -26,7 +26,8 @@ ops.node(6, 0.0, H)
 
 ops.uniaxialMaterial('ENT', 1, kv)          # elastic no-tension (compression only)
 ops.uniaxialMaterial('Elastic', 2, 1.0e9)   # horizontal: no sliding
-ops.element('zeroLength', 1, 1, 3, '-mat', 1, 2, '-dir', 2, 1)
+# heel (left): vertical contact only; toe (right, the pivot for a push to +x): contact + no sliding
+ops.element('zeroLength', 1, 1, 3, '-mat', 1, '-dir', 2)
 ops.element('zeroLength', 2, 2, 4, '-mat', 1, 2, '-dir', 2, 1)
 
 ops.geomTransf('Corotational', 1)

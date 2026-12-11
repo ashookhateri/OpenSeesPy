@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 M = 2.0          # equivalent mass (t)
 K = 8000.0       # equivalent stiffness (kN/m)
 Ry = 120.0       # resistance at yield (kN)
-P0 = 400.0       # peak reflected blast force (kN)
+P0 = 1000.0      # peak reflected blast force (kN)
 td = 0.010       # positive phase duration (s), triangular pulse
 dt = 1.0e-4
 T_end = 0.30
