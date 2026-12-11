@@ -2,6 +2,7 @@ name: run-tutorials
 on:
   push:
     branches: [book-tutorials]
+    paths-ignore: ['examples/**', '.github/workflows/run-examples.yml']
   workflow_dispatch:
 permissions:
   contents: write
