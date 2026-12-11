@@ -74,9 +74,10 @@ def materials(ndm):
         ops.section('Fiber', 2)
     else:
         ops.section('Fiber', 2, '-GJ', G * Jb)
-    ops.patch('rect', 1, 2, 1, d / 2 - tf, -bf / 2, d / 2, bf / 2)
-    ops.patch('rect', 1, 2, 1, -d / 2, -bf / 2, -d / 2 + tf, bf / 2)
-    ops.patch('rect', 1, 10, 1, -d / 2 + tf, -tw / 2, d / 2 - tf, tw / 2)
+    # subdivide in both directions: in 3D a single fiber row across the width gives zero weak-axis stiffness
+    ops.patch('rect', 1, 2, 6, d / 2 - tf, -bf / 2, d / 2, bf / 2)
+    ops.patch('rect', 1, 2, 6, -d / 2, -bf / 2, -d / 2 + tf, bf / 2)
+    ops.patch('rect', 1, 10, 2, -d / 2 + tf, -tw / 2, d / 2 - tf, tw / 2)
     ops.beamIntegration('Lobatto', 1, 1, 5)
     ops.beamIntegration('Lobatto', 2, 2, 5)
 
@@ -148,7 +149,7 @@ def check_orientation():
     ops.algorithm('Linear'); ops.integrator('LoadControl', 1.0); ops.analysis('Static'); ops.analyze(1)
     d, bf, tf, tw = P['beam']
     I = (bf * d ** 3 - (bf - tw) * (d - 2 * tf) ** 3) / 12
-    return abs(ops.nodeDisp(2, 3)) / (10.0 * 3.0 ** 3 / (3 * P['E'] * I))
+    return (10.0 * 3.0 ** 3 / (3 * P['E'] * I)) / max(abs(ops.nodeDisp(2, 3)), 1e-12)
 
 
 # ======================= STEP 1: 2D frame =======================
@@ -302,7 +303,7 @@ def building3d(dof):
 
 
 ratio = check_orientation()
-print(f'RESULT verification: 3D beam tip deflection / (PL^3/3EI_strong) = {ratio:.3f}  (1.00 means strong-axis bending is correct)')
+print(f'RESULT verification: hand deflection PL^3/3EI_strong / OpenSees 3D tip deflection = {ratio:.3f}  (1.00 means strong-axis bending is correct)')
 T2, d2, V2, M2 = frame2d()
 T3, modes, cm, mass3, nel, pushX = building3d(1)
 _, _, _, _, _, pushY = building3d(2)
