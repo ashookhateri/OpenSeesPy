@@ -9,13 +9,13 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.11'}
       - run: sudo apt-get update -q && sudo apt-get install -y -q libblas3 liblapack3 libopenblas0 libgfortran5 libscalapack-openmpi-dev
-      - run: pip install openseespy numpy matplotlib
+      - run: pip install openseespy numpy matplotlib pandas pelicun
       - name: run examples
         shell: bash {0}
         run: |
@@ -24,11 +24,11 @@ jobs:
           for s in *.py; do
             b=${s%.py}
             echo "=== $s"
-            timeout 600 python $s > logs/$b.log 2>&1; echo "EXIT $?" >> logs/$b.log
+            timeout 1500 python $s > logs/$b.log 2>&1; echo "EXIT $?" >> logs/$b.log
             cat logs/$b.log | tail -15
           done
       - name: commit results
         run: |
           git config user.name github-actions; git config user.email actions@github.com
-          git add -f examples/figs examples/logs
+          git add -f examples/figs examples/logs examples/pelicun_run
           git commit -m "example results [skip ci]" && git push || true
