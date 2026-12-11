@@ -1,7 +1,7 @@
 RESULT training samples (OpenSees runs) = 300, test samples = 100
 RESULT surrogate R2 on test set = 0.9993
 RESULT mean / max relative error (%) = 0.87 / 6.12
-RESULT time per prediction OpenSees / surrogate (ms) = 0.02 / 0.0005
-RESULT speed-up = 42x
+RESULT time per prediction OpenSees / surrogate (ms) = 0.03 / 0.0006
+RESULT speed-up = 48x
 Process 0 Terminating
 EXIT 0

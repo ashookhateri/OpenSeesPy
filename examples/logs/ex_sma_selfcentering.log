@@ -1,16 +1,21 @@
 WARNING analysis Static - no Integrator specified, 
  StaticIntegrator default will be used
 WARNING: CTestNormDispIncr::test() - failed to converge 
-after: 50 iterations  current Norm: 0.0116596 (max: 1e-08, Norm deltaR: 22.3457)
+after: 50 iterations  current Norm: 0.0108859 (max: 1e-08, Norm deltaR: 11.3599)
 NewtonRaphson::solveCurrentStep() -the ConvergenceTest object failed in test()
-StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 354.907
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 458.177
 OpenSees > analyze failed, returned: -3 error flag
 WARNING analysis Static - no Integrator specified, 
  StaticIntegrator default will be used
+WARNING: CTestNormDispIncr::test() - failed to converge 
+after: 50 iterations  current Norm: 0.295531 (max: 1e-08, Norm deltaR: 253.951)
+NewtonRaphson::solveCurrentStep() -the ConvergenceTest object failed in test()
+StaticAnalysis::analyze() - the Algorithm failed at step: 0 with domain at load factor 473.735
+OpenSees > analyze failed, returned: -3 error flag
 RESULT max storey shear steel / self-centering (kN) = 469 / 483
-RESULT residual drift steel brace (%) = 0.000
-RESULT residual drift self-centering brace (%) = 0.000
-RESULT dissipated energy steel / self-centering (kN.m) = 181.8 / 67.7
+RESULT residual drift steel brace (%) = 2.000
+RESULT residual drift self-centering brace (%) = 2.000
+RESULT dissipated energy steel / self-centering (kN.m) = 211.6 / 97.2
 RESULT note: 0.5% residual drift is a common repairability limit (FEMA P-58)
 Process 0 Terminating
 EXIT 0

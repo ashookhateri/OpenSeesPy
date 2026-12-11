@@ -1,0 +1,263 @@
+
+pelicun 3.10.0 | 
+DLML 3.2 | 
+
+System Information:
+         local time zone: UTC
+         start time: 2026-12-11T14:30:44
+         python: 3.11.18 (main, Oct 26 2026, 02:48:29) [GCC 15.2.0]
+         numpy: 2.4.6
+         pandas: 2.3.3
+         
+         --------------------------------------------------------------------------------
+14:30:44 Assessment Started
+14:30:44 0 realizations removed from the demand input because they exceed the collapse limit. The remaining sample size: 12
+         --------------------------------------------------------------------------------
+14:30:44 Loading demand data...
+         Converting units...
+         Unit conversion successful.
+         Removing event_ID from header...
+         Removing whitespace from header...
+         Demand data successfully parsed.
+         Removing event_ID from header...
+         Removing whitespace from header...
+         Demand units successfully parsed.
+         --------------------------------------------------------------------------------
+14:30:44 Calibrating demand model...
+         --------------------------------------------------------------------------------
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.
+         --------------------------------------------------------------------------------
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.
+         
+         Calibration settings successfully parsed:
+                          Family  CensorLower  CensorUpper  TruncateLower  TruncateUpper  SigIncrease  Theta_0  Theta_1
+         type loc dir                                                                                                  
+         PFA  0   1    lognormal          NaN          NaN            NaN            NaN          NaN      NaN      NaN
+                  2    lognormal          NaN          NaN            NaN            NaN          NaN      NaN      NaN
+              1   1    lognormal          NaN          NaN            NaN            NaN          NaN      NaN      NaN
+                  2    lognormal          NaN          NaN            NaN            NaN          NaN      NaN      NaN
+              2   1    lognormal          NaN          NaN            NaN            NaN          NaN      NaN      NaN
+                  2    lognormal          NaN          NaN            NaN            NaN          NaN      NaN      NaN
+              3   1    lognormal          NaN          NaN            NaN            NaN          NaN      NaN      NaN
+                  2    lognormal          NaN          NaN            NaN            NaN          NaN      NaN      NaN
+              4   1    lognormal          NaN          NaN            NaN            NaN          NaN      NaN      NaN
+                  2    lognormal          NaN          NaN            NaN            NaN          NaN      NaN      NaN
+         PID  1   1    lognormal          NaN          NaN            NaN            0.1          NaN      NaN      NaN
+                  2    lognormal          NaN          NaN            NaN            0.1          NaN      NaN      NaN
+              2   1    lognormal          NaN          NaN            NaN            0.1          NaN      NaN      NaN
+                  2    lognormal          NaN          NaN            NaN            0.1          NaN      NaN      NaN
+              3   1    lognormal          NaN          NaN            NaN            0.1          NaN      NaN      NaN
+                  2    lognormal          NaN          NaN            NaN            0.1          NaN      NaN      NaN
+              4   1    lognormal          NaN          NaN            NaN            0.1          NaN      NaN      NaN
+                  2    lognormal          NaN          NaN            NaN            0.1          NaN      NaN      NaN
+         
+         Demand data used for calibration:
+         type       PFA                                                                                                 PID                                                                      
+         loc          0                   1                   2                   3                   4                   1                   2                   3                   4          
+         dir          1         2         1         2         1         2         1         2         1         2         1         2         1         2         1         2         1         2
+         0     3.432327  3.432327  2.782313  3.183620  3.353342  3.172516  3.360987  3.484534  3.501540  4.223625  0.011772  0.016420  0.004815  0.005498  0.005014  0.004346  0.006276  0.005502
+         1     3.432327  3.432327  4.171629  3.620837  3.725826  3.520717  3.467058  3.549341  4.044399  3.822606  0.044446  0.029168  0.009016  0.006858  0.007852  0.007037  0.010897  0.005345
+         2     3.432327  3.432327  3.095502  5.075091  4.375954  4.162768  2.869180  3.744909  3.881810  3.991898  0.026210  0.015264  0.008625  0.007581  0.006642  0.009035  0.009250  0.007891
+         3     3.432327  3.432327  4.244763  3.348292  3.407234  3.740712  3.156088  3.894740  3.338421  3.780460  0.011123  0.022528  0.006677  0.006615  0.006316  0.004834  0.005635  0.005367
+         4     3.432327  3.432327  3.782741  2.828291  3.678539  3.907268  4.038280  3.467322  3.783848  3.932473  0.010876  0.019297  0.007853  0.009974  0.005013  0.006068  0.007526  0.008326
+         5     3.432327  3.432327  3.394658  2.830068  3.232429  3.605348  3.361934  3.285918  4.361671  3.958934  0.036698  0.026576  0.012417  0.008032  0.009477  0.009450  0.008332  0.005100
+         6     3.432327  3.432327  3.120510  5.226916  3.880013  5.025501  3.218183  3.161676  4.128637  4.013317  0.028067  0.009051  0.006398  0.005205  0.005455  0.006916  0.005719  0.006480
+         7     3.432327  3.432327  3.507245  3.157767  3.273651  3.808911  3.452189  3.532950  4.380519  3.995617  0.024571  0.038318  0.007577  0.006761  0.007163  0.007624  0.006979  0.006879
+         8     3.432327  3.432327  3.475938  4.170350  3.460081  2.925328  4.253991  3.385066  3.724245  3.432743  0.012060  0.013551  0.005497  0.007119  0.005149  0.006620  0.005917  0.005905
+         9     3.432327  3.432327  3.779361  3.573574  3.142862  3.048816  3.300299  3.356692  3.787330  3.995540  0.031208  0.035058  0.010424  0.009989  0.006915  0.007852  0.004884  0.006812
+         10    3.432327  3.432327  3.355825  2.928454  4.698574  3.124963  3.717910  3.069616  4.304212  3.880332  0.030908  0.032696  0.006941  0.005421  0.007309  0.005574  0.009166  0.007847
+         
+         Fitting the prescribed joint demand distribution...
+         
+         Calibration successful, processing results...
+         
+         Calibrated demand model marginal distributions:
+                          Family   Theta_0       Theta_1  TruncateLower  TruncateUpper
+         type loc dir                                                                 
+         PFA  0   1    lognormal  3.432328  2.220446e-16            NaN            NaN
+                  2    lognormal  3.432328  2.220446e-16            NaN            NaN
+              1   1    lognormal  3.493143  1.219521e-01            NaN            NaN
+                  2    lognormal  3.550257  2.073293e-01            NaN            NaN
+              2   1    lognormal  3.628974  1.222097e-01            NaN            NaN
+                  2    lognormal  3.597736  1.510335e-01            NaN            NaN
+              3   1    lognormal  3.452503  1.063248e-01            NaN            NaN
+                  2    lognormal  3.440963  6.578197e-02            NaN            NaN
+              4   1    lognormal  3.916494  8.518675e-02            NaN            NaN
+                  2    lognormal  3.906925  4.938867e-02            NaN            NaN
+         PID  1   1    lognormal  0.021692  5.085479e-01            NaN            0.1
+                  2    lognormal  0.021512  4.324857e-01            NaN            0.1
+              2   1    lognormal  0.007573  2.619671e-01            NaN            0.1
+                  2    lognormal  0.007025  2.118102e-01            NaN            0.1
+              3   1    lognormal  0.006446  1.966267e-01            NaN            0.1
+                  2    lognormal  0.006674  2.316914e-01            NaN            0.1
+              4   1    lognormal  0.007114  2.405489e-01            NaN            0.1
+                  2    lognormal  0.006405  1.674027e-01            NaN            0.1
+         
+         Calibrated demand model correlation matrix:
+         type                   PFA                                                                                                                                     PID                                                                                              
+         loc                      0                           1                           2                           3                           4                       1                       2                           3                           4              
+         dir                      1             2             1             2             1             2             1             2             1             2         1         2             1             2             1             2             1             2
+         type loc dir                                                                                                                                                                                                                                                    
+         PFA  0   1    1.000000e+00  1.000000e+00 -1.463208e-16 -4.790609e-16  6.841815e-16  1.196477e-15 -2.794259e-16 -1.214160e-15  1.078825e-15 -4.561742e-15  0.001666  0.000336 -1.533615e-15 -2.735576e-16 -8.270428e-16 -6.606695e-17  3.808812e-15  3.906579e-15
+                  2    1.000000e+00  1.000000e+00 -1.078070e-16 -4.721226e-16  5.739627e-16  1.270709e-15 -3.536885e-16 -1.479144e-15  1.688474e-15 -4.434314e-15  0.001666  0.000336 -1.169609e-15 -2.231731e-16 -4.018203e-16  4.233812e-16  3.910228e-15  3.977183e-15
+              1   1   -1.463197e-16 -1.078075e-16  1.000000e+00 -2.681863e-01 -2.274038e-01 -1.114642e-01  1.777315e-01  3.495156e-01 -1.431931e-01 -4.639706e-01  0.047765  0.474433  3.748225e-01  4.448092e-01  2.821068e-01  2.105171e-02  3.934800e-02 -1.501787e-01
+                  2   -4.791213e-16 -4.721452e-16 -2.681863e-01  1.000000e+00  2.958213e-01  4.622268e-01 -3.942057e-01  9.534608e-02 -8.632705e-02 -1.366758e-01  0.129303 -0.676779 -1.869785e-01 -2.283005e-01 -2.763257e-01  2.845806e-01 -1.498130e-01  8.972794e-02
+              2   1    6.840894e-16  5.739203e-16 -2.274038e-01  2.958213e-01  1.000000e+00  2.405689e-01 -7.396433e-02 -2.288549e-01  2.512094e-01 -2.124699e-02  0.213791 -0.208514 -1.380309e-01 -3.803295e-01 -1.913866e-02 -3.229218e-02  5.663267e-01  5.699616e-01
+                  2    1.196538e-15  1.270631e-15 -1.114642e-01  4.622268e-01  2.405689e-01  1.000000e+00 -4.754522e-01  1.120840e-01  2.115312e-01  3.335745e-01  0.132129 -0.459418  9.342235e-02 -1.638237e-01 -6.626133e-02  2.518342e-01  7.850315e-02  1.931462e-01
+              3   1   -2.794271e-16 -3.536512e-16  1.777315e-01 -3.942057e-01 -7.396433e-02 -4.754522e-01  1.000000e+00 -3.819175e-01  5.161331e-02 -5.706513e-01 -0.351139  0.036685 -2.716182e-01  1.531649e-01 -3.252761e-01 -2.376543e-01 -1.883597e-02  1.134251e-01
+                  2   -1.214145e-15 -1.479271e-15  3.495156e-01  9.534608e-02 -2.288549e-01  1.120840e-01 -3.819175e-01  1.000000e+00 -5.971722e-01 -5.175938e-02 -0.380980  0.026498 -3.079449e-02  2.394081e-01 -8.584294e-02 -1.054215e-01 -2.784208e-03 -1.794466e-01
+              4   1    1.078787e-15  1.688542e-15 -1.431931e-01 -8.632705e-02  2.512094e-01  2.115312e-01  5.161331e-02 -5.971722e-01  1.000000e+00  1.270259e-01  0.746526  0.314993  4.709928e-01 -9.632567e-02  6.048558e-01  6.172621e-01  4.873379e-01  2.155508e-01
+                  2   -4.561691e-15 -4.434296e-15 -4.639706e-01 -1.366758e-01 -2.124699e-02  3.335745e-01 -5.706513e-01 -5.175938e-02  1.270259e-01  1.000000e+00  0.205016  0.098263  1.357870e-01 -1.032302e-01  8.006815e-02 -2.861190e-02  3.126988e-02  1.489257e-01
+         PID  1   1    1.666121e-03  1.666121e-03  4.776509e-02  1.293028e-01  2.137910e-01  1.321291e-01 -3.511386e-01 -3.809804e-01  7.465264e-01  2.050160e-01  1.000000  0.381231  6.670546e-01 -3.205502e-02  7.857997e-01  6.547894e-01  4.729351e-01 -2.880745e-02
+                  2    3.360958e-04  3.360958e-04  4.744327e-01 -6.767792e-01 -2.085141e-01 -4.594181e-01  3.668545e-02  2.649841e-02  3.149934e-01  9.826341e-02  0.381231  1.000000  5.132218e-01  3.127007e-01  6.647735e-01  1.367709e-01  2.408640e-01  1.682530e-02
+              2   1   -1.533651e-15 -1.169650e-15  3.748225e-01 -1.869785e-01 -1.380309e-01  9.342235e-02 -2.716182e-01 -3.079449e-02  4.709928e-01  1.357870e-01  0.667055  0.513222  1.000000e+00  6.301166e-01  7.902358e-01  7.733117e-01  3.295259e-01  2.001648e-02
+                  2   -2.735856e-16 -2.231332e-16  4.448092e-01 -2.283005e-01 -3.803295e-01 -1.638237e-01  1.531649e-01  2.394081e-01 -9.632567e-02 -1.032302e-01 -0.032055  0.312701  6.301166e-01  1.000000e+00  1.289263e-01  4.584609e-01 -6.950409e-02  2.340082e-01
+              3   1   -8.271257e-16 -4.017778e-16  2.821068e-01 -2.763257e-01 -1.913866e-02 -6.626133e-02 -3.252761e-01 -8.584294e-02  6.048558e-01  8.006815e-02  0.785800  0.664774  7.902358e-01  1.289263e-01  1.000000e+00  5.796758e-01  4.925190e-01 -2.423206e-01
+                  2   -6.607347e-17  4.233608e-16  2.105171e-02  2.845806e-01 -3.229218e-02  2.518342e-01 -2.376543e-01 -1.054215e-01  6.172621e-01 -2.861190e-02  0.654789  0.136771  7.733117e-01  4.584609e-01  5.796758e-01  1.000000e+00  2.692571e-01  1.303750e-01
+              4   1    3.808814e-15  3.910224e-15  3.934800e-02 -1.498130e-01  5.663267e-01  7.850315e-02 -1.883597e-02 -2.784208e-03  4.873379e-01  3.126988e-02  0.472935  0.240864  3.295259e-01 -6.950409e-02  4.925190e-01  2.692571e-01  1.000000e+00  1.264848e-01
+                  2    3.906589e-15  3.977228e-15 -1.501787e-01  8.972794e-02  5.699616e-01  1.931462e-01  1.134251e-01 -1.794466e-01  2.155508e-01  1.489257e-01 -0.028807  0.016825  2.001648e-02  2.340082e-01 -2.423206e-01  1.303750e-01  1.264848e-01  1.000000e+00
+         --------------------------------------------------------------------------------
+14:30:45 Generating sample from demand variables...
+         
+         18 random variables created.
+         
+         Correlations between 18 random variables successfully defined.
+         
+         Successfully generated 2000 realizations.
+         --------------------------------------------------------------------------------
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.
+         --------------------------------------------------------------------------------
+14:30:45 Loading demand data...
+         Converting units...
+         Unit conversion successful.
+         Removing whitespace from header...
+         Demand data successfully parsed.
+         Removing whitespace from header...
+         Demand units successfully parsed.
+         --------------------------------------------------------------------------------
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.
+         --------------------------------------------------------------------------------
+14:30:45 Loading component model...
+         Unit conversion successful.
+         Model parameters successfully parsed. 65 performance groups identified
+         Converting model parameters to internal units...
+         Model parameters successfully loaded.
+         
+         Component model marginal distributions:
+                                   Theta_0  Blocks Units
+         cmp          loc dir uid                       
+         B.10.31.011b 1   1   0        8.0       8    ea
+                          2   0        8.0       8    ea
+         B.10.35.022  1   1   0        8.0       8    ea
+                          2   0        8.0       8    ea
+                      2   1   0        8.0       8    ea
+         ...                           ...     ...   ...
+         excessiveRID 3   1   0        1.0       1    ea
+                          2   0        1.0       1    ea
+                      4   1   0        1.0       1    ea
+                          2   0        1.0       1    ea
+         irreparable  0   1   0        1.0       1    ea
+         
+         [65 rows x 3 columns]
+         --------------------------------------------------------------------------------
+14:30:45 Generating sample from component quantity variables...
+         
+         65 random variables created.
+         
+         Successfully generated 2000 realizations.
+         --------------------------------------------------------------------------------
+         Loading damage model...
+         Damage model parameters loaded successfully.
+         Removing unused damage model parameters.
+         Converting damage model parameter units.
+         Checking damage model parameter availability for all components in the asset model.
+         --------------------------------------------------------------------------------
+14:30:45 Calculating damages...
+         Number of Performance Groups in Asset Model: 65
+         Number of Component Blocks: 900
+         1 batches of Performance Groups prepared for damage assessment
+14:30:45 Calculating damage states for PG batch 1 with 900 blocks
+14:30:45 Generating capacity variables ...
+         2x1940 random variables created.
+14:30:45 Sampling capacities...
+14:30:46 Raw samples are available
+14:30:46 Successfully generated 2000 realizations.
+14:30:46 Collecting required demand information...
+14:30:46 Assembling demand data for calculation...
+14:30:46 Evaluating damage states...
+         Damage state calculation successful.
+14:30:47 Applying damage processes.
+14:30:47 Applying task ('2_collapse', {'DS1': 'ALL_NA'})...
+         Damage process task successfully applied.
+14:30:47 Applying task ('3_excessiveRID', {'DS1': 'irreparable_DS1'})...
+         Damage process task successfully applied.
+14:30:47 Applying task ('4_irreparable', {'DS1': 'ALL_NA'})...
+         Damage process task successfully applied.
+14:30:47 Applying task ('5_irreparable', {'DS1': 'collapse_DS0'})...
+         Damage process task successfully applied.
+         Damage processes successfully applied.
+14:30:47 Calculating damage quantities...
+         Damage calculation completed.
+         --------------------------------------------------------------------------------
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.
+14:30:47 Loading loss map...
+         Loss map is provided.
+14:30:47 Loss map loaded successfully.
+         --------------------------------------------------------------------------------
+14:30:47 Loading loss parameters...
+         Loss model parameters loaded successfully.
+         Removing unused loss model parameters.
+         Converting loss model parameter units.
+         Checking loss model parameter availability for all components in the asset model.
+         --------------------------------------------------------------------------------
+14:30:49 Calculating losses...
+         
+         Aggregating damage quantities...
+         Successfully aggregated damage quantities.
+         
+         Calculating the median repair consequences...
+         Successfully determined median repair consequences.
+14:30:49 
+         Considering deviations from the median values to obtain random DV sample...
+         Preparing random variables for repair consequences...
+         
+         294 random variables created.
+         
+         Successfully generated 2000 realizations of deviation from the median consequences.
+         Successfully obtained DV sample.
+14:30:49 Loss calculation successful.
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.
+         --------------------------------------------------------------------------------
+14:30:50 Saving damage sample...
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.
+         --------------------------------------------------------------------------------
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.
+         --------------------------------------------------------------------------------
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.
+         --------------------------------------------------------------------------------
+14:30:50 Saving damage sample...
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.
+         --------------------------------------------------------------------------------
+         Preparing data ...
+         Converting units...
+         Unit conversion successful.

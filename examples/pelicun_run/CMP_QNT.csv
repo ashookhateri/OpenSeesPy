@@ -1,0 +1,12 @@
+ID,Units,Location,Direction,Theta_0,Blocks,Family,Theta_1,Comment
+B.10.35.022,ea,1--4,"1,2",8,8,,,"Post-Northridge welded steel moment connection, beam one side"
+B.10.31.011b,ea,1,"1,2",8,8,,,"Steel column base plates"
+B.20.22.031,ft2,1--4,"1,2",2325,78,,,"Midrise stick-built curtain wall"
+C.10.11.001a,ft,1--4,"1,2",485,5,,,"Gypsum partitions, full height"
+C.20.11.001b,ea,1--4,"1,2",2,2,,,"Prefabricated steel stairs"
+C.30.32.003b,ft2,all,0,9688,16,,,"Suspended ceiling SDC D"
+C.30.34.002,ea,all,0,290,10,,,"Pendant lighting, seismically rated"
+D.10.14.011,ea,1,0,2,2,,,"Traction elevator"
+D.20.21.023a,ft,all,0,400,2,,,"Potable water piping"
+D.30.41.021c,ft,all,0,700,2,,,"HVAC ducting"
+D.40.11.033a,ea,all,0,90,2,,,"Fire sprinkler drops"

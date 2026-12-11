@@ -1,0 +1,28 @@
+WARNING - the 'fullGenLapack' eigen solver is VERY SLOW. Consider using the default eigen solver.ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 17
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 18
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 19
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 20
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 21
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 22
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 23
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 24
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 25
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 26
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 27
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 28
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 29
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 30
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 31
+ForceBeamColumn3d::update() -- could not invert flexibility for element with tag: 32
+BeamIntegrationRule - none found with tag: 3
+beam integration not found
+Traceback (most recent call last):
+  File "/home/runner/work/OpenSeesPy/OpenSeesPy/examples/ex_frame3d_parametric.py", line 285, in <module>
+    T3, modes, cm, mass3, nel, pushX = building3d(1)
+                                       ^^^^^^^^^^^^^
+  File "/home/runner/work/OpenSeesPy/OpenSeesPy/examples/ex_frame3d_parametric.py", line 231, in building3d
+    ops.element('forceBeamColumn', e, tag3(k, i, j), tag3(k, i, j + 1), 3, 3); e += 1
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+opensees.OpenSeesError: See stderr output
+Process 0 Terminating
+EXIT 1
