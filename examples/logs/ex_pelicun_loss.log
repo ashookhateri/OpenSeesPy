@@ -6,17 +6,16 @@ RESULT DLML C.30.32.003b: Suspended Ceiling, SDC D,E (Ip=1.0), Area (A): 250 < A
 RESULT periods T1, T2, T3 (s) = 0.900, 0.340, 0.228
 RESULT storey yield shears (kN) = 6710, 5981, 4522, 2334  (Cy = 0.2)
 RESULT DBE (PGA 0.35 g): median max drift = 2.81%, median roof PFA = 0.41 g
-RESULT DBE (PGA 0.35 g): mean repair cost = $3.03M, median = $0.56M, 90th percentile = $12.28M
-RESULT DBE (PGA 0.35 g): mean loss ratio = 26.0% of replacement cost ($11.6M)
-RESULT DBE (PGA 0.35 g): median repair time (parallel) = 309 worker-days
-RESULT DBE (PGA 0.35 g): P(irreparable) = 22.4%, P(collapse) = 0.0%
-Traceback (most recent call last):
-  File "/home/runner/work/OpenSeesPy/OpenSeesPy/examples/ex_pelicun_loss.py", line 198, in <module>
-    top = ', '.join(f'{c.split("-")[1]} {v / cost.mean() * 100:.0f}%' for c, v in cc.head(4).items())
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/OpenSeesPy/OpenSeesPy/examples/ex_pelicun_loss.py", line 198, in <genexpr>
-    top = ', '.join(f'{c.split("-")[1]} {v / cost.mean() * 100:.0f}%' for c, v in cc.head(4).items())
-                                         ~~^~~~~~~~~~~~~
-TypeError: ufunc 'divide' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''
+RESULT DBE (PGA 0.35 g): mean repair cost = $2.95M, median = $0.56M, 90th percentile = $12.08M
+RESULT DBE (PGA 0.35 g): mean loss ratio = 25.3% of replacement cost ($11.6M)
+RESULT DBE (PGA 0.35 g): median repair time (parallel) = 306 worker-days
+RESULT DBE (PGA 0.35 g): P(irreparable) = 22.1%, P(collapse) = 0.0%
+RESULT DBE (PGA 0.35 g): largest contributors to mean cost = replacement 87%, B.20.22.031 5%, C.10.11.001a 3%, B.10.35.022 2%
+RESULT MCE (PGA 0.53 g): median max drift = 6.07%, median roof PFA = 0.47 g
+RESULT MCE (PGA 0.53 g): mean repair cost = $8.68M, median = $9.98M, 90th percentile = $15.42M
+RESULT MCE (PGA 0.53 g): mean loss ratio = 74.7% of replacement cost ($11.6M)
+RESULT MCE (PGA 0.53 g): median repair time (parallel) = 9441 worker-days
+RESULT MCE (PGA 0.53 g): P(irreparable) = 72.4%, P(collapse) = 0.0%
+RESULT MCE (PGA 0.53 g): largest contributors to mean cost = replacement 97%, B.10.35.022 1%, B.20.22.031 1%, C.10.11.001a 0%
 Process 0 Terminating
-EXIT 1
+EXIT 0

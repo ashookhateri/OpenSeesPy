@@ -1,10 +1,12 @@
-RESULT tower mass (t) = 186.3
-RESULT 1st / 2nd natural frequency (Hz) = 0.390 / 2.889
+RESULT initial design D_bot = 4.50 m: f1 = 0.390 Hz
+RESULT redesigned base diameter = 4.10 m (f1 = 0.351 Hz)
+RESULT tower mass (t) = 175.5
+RESULT 1st / 2nd natural frequency (Hz) = 0.351 / 2.710
 RESULT 1P band (Hz) = 0.133 - 0.233, 3P band (Hz) = 0.400 - 0.700
-RESULT soft-stiff check (10% margin from 1P and 3P) = NOT OK
-RESULT hub displacement under thrust (m) = 0.503  (H/159)
-RESULT base overturning moment (MN.m) = 32.8
-RESULT base bending stress (MPa) = 70
+RESULT soft-stiff check (10% margin from 1P and 3P) = OK
+RESULT hub displacement under thrust (m) = 0.623  (H/128)
+RESULT base overturning moment (MN.m) = 33.0
+RESULT base bending stress (MPa) = 85
 RESULT soft-stiff window with 10% margins (Hz) = 0.257 - 0.360
 Process 0 Terminating
 EXIT 0
