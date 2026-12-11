@@ -46,7 +46,7 @@ def run(kind):
     targets = []
     for a in protocol:
         targets += [a * Hs, -a * Hs]
-    targets.append(0.0)
+    targets.append(protocol[-1] * Hs)          # end at a positive peak, then release the load
     for tg in targets:
         cur = ops.nodeDisp(3, 1)
         ns = max(1, int(abs(tg - cur) / du))
@@ -57,8 +57,14 @@ def run(kind):
             d.append(ops.nodeDisp(3, 1))
             V.append(ops.getLoadFactor(1))
     # release: unload to zero force and read the residual displacement
-    ops.integrator('LoadControl', -ops.getLoadFactor(1) / 20)
-    ops.analyze(20)
+    lam = ops.getLoadFactor(1)
+    ops.integrator('LoadControl', -lam / 50)
+    ops.algorithm('Newton')
+    for _ in range(50):
+        if ops.analyze(1) != 0:
+            break
+        d.append(ops.nodeDisp(3, 1))
+        V.append(ops.getLoadFactor(1))
     resid = ops.nodeDisp(3, 1)
     return np.array(d), np.array(V), resid
 

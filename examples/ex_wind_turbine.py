@@ -12,8 +12,8 @@ D_bot, D_top = 4.5, 3.0          # outer diameter (m)
 t_bot, t_top = 0.030, 0.016      # wall thickness (m)
 E, rho = 2.1e8, 7.85             # kN/m2, t/m3 (with 8% for flanges/paint)
 m_rna = 110.0                    # rotor + nacelle (t)
-thrust = 700.0                   # rated thrust at hub (kN)
-rpm = (6.0, 12.0)                # rotor speed range
+thrust = 400.0                   # rated thrust at hub (kN), about 2 MW class
+rpm = (8.0, 14.0)                # rotor speed range
 
 ops.wipe()
 ops.model('basic', '-ndm', 2, '-ndf', 3)
@@ -72,6 +72,9 @@ print(f'RESULT base overturning moment (MN.m) = {Mb / 1000:.1f}')
 I_b = np.pi / 64 * (D_bot ** 4 - (D_bot - 2 * t_bot) ** 4)
 print(f'RESULT base bending stress (MPa) = {Mb * D_bot / 2 / I_b / 1000:.0f}')
 
+# design iteration: wall-thickness factor needed to put f1 inside the soft-stiff window
+lo, hi = P1[1] * 1.1, P3[0] * 0.9
+print(f'RESULT soft-stiff window with 10% margins (Hz) = {lo:.3f} - {hi:.3f}')
 z = np.array([ops.nodeCoord(i + 1, 2) for i in range(nseg + 1)])
 u = np.array([ops.nodeDisp(i + 1, 1) for i in range(nseg + 1)])
 fig, ax = plt.subplots(1, 2, figsize=(8, 4.5))
