@@ -1,0 +1,8 @@
+WARNING - the 'fullGenLapack' eigen solver is VERY SLOW. Consider using the default eigen solver.RESULT fixed-base period (s) = 0.446
+RESULT isolated period (initial stiffness) (s) = 1.193, post-yield target = 2.50
+RESULT max storey drift fixed / isolated (mm) = 16.9 / 5.4
+RESULT max roof absolute acceleration fixed / isolated (g) = 0.806 / 0.250
+RESULT max isolator displacement (mm) = 198.2
+RESULT drift reduction (%) = 67.9
+Process 0 Terminating
+EXIT 0

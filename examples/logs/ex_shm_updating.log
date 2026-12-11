@@ -1,0 +1,10 @@
+WARNING - the 'fullGenLapack' eigen solver is VERY SLOW. Consider using the default eigen solver.RESULT measured frequencies (Hz) = 1.845, 5.555, 8.058, 10.119
+RESULT undamaged model frequencies (Hz) = 1.954, 5.627, 8.621, 10.575
+RESULT Gauss-Newton iterations = 5
+RESULT storey 1 stiffness factor identified = 0.986 (true 1.00) -> damage 1.4%
+RESULT storey 2 stiffness factor identified = 0.749 (true 0.70) -> damage 25.1%
+RESULT storey 3 stiffness factor identified = 1.004 (true 1.00) -> damage 0.0%
+RESULT storey 4 stiffness factor identified = 0.938 (true 1.00) -> damage 6.2%
+RESULT frequency error after updating (%) = 0.000
+Process 0 Terminating
+EXIT 0

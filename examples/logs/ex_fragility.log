@@ -1,0 +1,9 @@
+RESULT analyses run = 132
+RESULT yield displacement (mm) = 15.5
+RESULT median PGA capacity for ductility 4 (g) = 0.460
+RESULT lognormal dispersion beta = 0.203
+RESULT P(ductility > 4 | PGA = 0.2 g) = 0.000
+RESULT P(ductility > 4 | PGA = 0.35 g) = 0.089
+RESULT P(ductility > 4 | PGA = 0.5 g) = 0.661
+Process 0 Terminating
+EXIT 0

@@ -1,0 +1,9 @@
+RESULT tower mass (t) = 186.3
+RESULT 1st / 2nd natural frequency (Hz) = 0.390 / 2.889
+RESULT 1P band (Hz) = 0.100 - 0.200, 3P band (Hz) = 0.300 - 0.600
+RESULT soft-stiff check (10% margin from 1P and 3P) = NOT OK
+RESULT hub displacement under thrust (m) = 0.880  (H/91)
+RESULT base overturning moment (MN.m) = 57.4
+RESULT base bending stress (MPa) = 123
+Process 0 Terminating
+EXIT 0
